@@ -10,7 +10,7 @@ A later explicit implementation request authorizes its stated scope; do not ask 
 
 ## Source of project context
 
-Read [PLAN](docs/PLAN.md), [TASKS](docs/TASKS.md), and [DECISIONS](docs/DECISIONS.md), followed by the applicable role instructions:
+Read [PLAN](docs/PLAN.md), [TASKS](docs/TASKS.md), [DECISIONS](docs/DECISIONS.md) and the [task workflow and handoff format](docs/contracts/T03.md), followed by the applicable role instructions:
 
 - [Planner](docs/agents/PLANNER.md)
 - [Implementer](docs/agents/IMPLEMENTER.md)
