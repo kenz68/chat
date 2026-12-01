@@ -1,6 +1,6 @@
 # Task checklist
 
-**Current status: planning only; no application task is verified.** All boxes remain unchecked until the independent verifier executes the agreed criteria against the candidate revision. Saving this checklist is not evidence that its future work has passed.
+T01 delivers the [product contract and acceptance baseline](contracts/T01.md). A checked box records the independent verifier’s acceptance of that task’s deliverable.
 
 Read [PLAN](PLAN.md), [DECISIONS](DECISIONS.md), and [agent instructions](../AGENTS.md). Application implementation requires explicit user authorization. Resolve each task's relevant proposed decisions before setting it `ready`.
 
@@ -14,7 +14,7 @@ Use the following report fields for every handoff/verdict: role; task/status; co
 
 ## Phase 1 — Product and contracts (12–20 hours; G0)
 
-- [ ] **T01 — Product contract and acceptance baseline** — Owner: planner; acceptance: verifier contract review. Dependencies: implementation authorization and D01/D06/D10 decisions. Status: planned.
+- [ ] **T01 — Product contract and acceptance baseline** — Owner: planner; acceptance: verifier contract review. The owner authorized T01 and settled D01/D06/D10. Status: ready_for_verification. [Contract r1](contracts/T01.md).
   - T01-A: Record approved MVP, explicit exclusions, limits, Unicode length semantics, and account path.
   - T01-B: Define observable stories, acceptance IDs, dependency order, reporting, and performance test environment/duration/error budget.
   - T01-C: Resolve material product tradeoffs with user; leave genuinely unresolved decisions blocked rather than inventing approval.
@@ -85,7 +85,7 @@ Use the following report fields for every handoff/verdict: role; task/status; co
   - T12-C: Record reproducible defects and evidence; infrastructure failures remain blocked, never passed.
 - [ ] **T13 — Performance and operations** — Owner: implementer; acceptance: verifier. Dependencies: T12, approved D06. Status: planned.
   - T13-A: Record machine/database configuration, dataset, workload, test duration, errors, and indexed query plans for history and conversation lists.
-  - T13-B: Demonstrate the agreed target (proposed p95 committed-send ack ≤500ms, 100 sockets, 10 messages/second); investigate failures rather than silently lowering limits.
+  - T13-B: Demonstrate the approved [staging workload, acknowledgement thresholds and durability checks](contracts/T01.md#staging-performance-gate-for-t13-g7). Record failures and their causes.
   - T13-C: Demonstrate staging health checks, backup restoration into a clean database, and migration/release rollback or recovery procedure.
   - T13-D: Confirm production account-email/domain and operational prerequisites; deployment remains separately authorized.
 - [ ] **T15 — Cross-machine and forced-worker recovery drill** — Owner: implementer supports; verifier executes. Dependencies: T13/T14. Status: planned.

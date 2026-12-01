@@ -2,7 +2,7 @@
 
 Planning baseline: **2026-12-01**. Repository: [kenz68/chat](https://github.com/kenz68/chat).
 
-Build a responsive web chat application using Next.js/React, a separate Node.js backend, and PostgreSQL. **Implementation is not authorized by this document.** All features, infrastructure, runtime agent behavior, and acceptance gates below remain proposed and untested.
+Build a responsive web chat application using Next.js/React, a separate Node.js backend, and PostgreSQL. **Implementation is not authorized by this document.** The [T01 product contract](contracts/T01.md) records the approved MVP and performance criteria. Application acceptance checks await implementation.
 
 Estimated effort: **195–300 engineering hours including contingency**, approximately **6–9 weeks at 35 productive hours/week**.
 
@@ -65,7 +65,7 @@ Apply those ideas through small tasks, independent verification, recorded eviden
 - Pending, failed, retry, loading, empty, and connection states.
 - Responsive layouts, keyboard access, operational logs, and backup recovery.
 
-Proposed limits: **50 members/group** and **4,000 characters/message**. Define exact Unicode length semantics before validation is implemented.
+Approved limits are **50 active members per group**, including its owner, and **4,000 extended grapheme clusters per message**. The [T01 contract](contracts/T01.md) gives boundary examples.
 
 Follow-up scope: attachments, editing/deletion, rejoining, typing indicators, presence, and notifications. Audio/video, public communities, end-to-end encryption, and multi-region operation require separate scope and estimates. HTTPS and authorized database access are still MVP requirements.
 
@@ -143,7 +143,7 @@ All gates are **planned and untested**.
 | G4 — Messaging recovery | Kill API after commit before acknowledgement; retry returns original message. Outbox retries and reconnect recover authorized messages without duplicate UI rows. |
 | G5 — History and reads | Paginate 50-message pages during concurrent and delayed transactions without skipping existing history. Read progress never regresses; unread counts match a reference calculation. |
 | G6 — User experience | Two independent browser sessions complete direct/group flows; 360px and desktop layouts; keyboard, focus, labels, error/retry states; no serious/critical automated accessibility findings. |
-| G7 — Performance | Recorded dataset/environment, indexed cursor queries; proposed p95 committed-send acknowledgement ≤500ms at 100 sockets and 10 messages/second. This is a target, not measured capacity. |
+| G7 — Performance | Record dataset, environment and indexed cursor queries. Run the [approved T01 staging workload](contracts/T01.md#staging-performance-gate-for-t13-g7) and meet its latency, failure and durability thresholds. |
 | G8 — Continuation and release readiness | Machine-B resume, worker interruption/reclaim, backup restoration, staging health checks, and rollback evidence. |
 
 Security, functionality, or data-integrity failures block acceptance. Unavailable or broken test infrastructure blocks verification and never constitutes a pass. Gate details are decomposed in [TASKS](TASKS.md).
@@ -206,4 +206,4 @@ Attachments, editing, and deletion add approximately **24–48 hours**, dependin
 
 ## Remaining decisions
 
-Planning documents are complete; application implementation remains unstarted. Resolve [DECISIONS](DECISIONS.md), particularly MVP/history policy, account email, remote host/budget, performance targets, and account retention. Obtain explicit implementation authorization before executing the checklist. Permission to commit/push these documents is already granted and does not need to be requested again.
+T01 settles MVP scope, group and message limits, and the staging performance target. Remaining decisions include membership history, account retention, account email and the remote host and budget. See the [decision log](DECISIONS.md) for the affected tasks.

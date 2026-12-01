@@ -2,7 +2,7 @@
 
 Planning repository for a responsive chat application using Next.js/React, a separate Node.js backend, and PostgreSQL.
 
-**Status: planning only.** No application code, migrations, dependencies, infrastructure, or agent runtime has been implemented. Saving and publishing these documents does not authorize application implementation.
+The owner authorized Phase 1 T01 and approved the MVP boundaries and staging target. Read the [T01 product contract](docs/contracts/T01.md) for the acceptance scenarios.
 
 ## Planning documents
 
@@ -14,4 +14,4 @@ Planning repository for a responsive chat application using Next.js/React, a sep
 
 Estimated effort is **195–300 engineering hours including contingency**, approximately **6–9 weeks at 35 productive hours/week**. This is a planning estimate, not measured agent runtime or a delivery commitment.
 
-The next step is to settle the product and execution-host decisions and explicitly authorize implementation. No application setup or run commands exist yet.
+T02 covers schema decisions, including history visibility and account retention. T03 covers agent contracts and handoffs. The checklist tracks both separately from T01.
