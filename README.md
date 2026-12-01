@@ -14,4 +14,4 @@ The owner authorized Phase 1 T01 and approved the MVP boundaries and staging tar
 
 Estimated effort is **195–300 engineering hours including contingency**, approximately **6–9 weeks at 35 productive hours/week**. This is a planning estimate, not measured agent runtime or a delivery commitment.
 
-T02 covers schema decisions, including history visibility and account retention. T03 covers agent contracts and handoffs. The checklist tracks both separately from T01.
+The [T02 schema contract](docs/contracts/T02.md) defines message ordering, group history and account deletion. T03 covers agent contracts and handoffs.

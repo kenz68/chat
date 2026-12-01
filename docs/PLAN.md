@@ -43,9 +43,9 @@ For a new message, lock the conversation row, validate session-derived sender me
 
 Use a unique `(conversation_id, seq)` key and matching cursor index. Validate read-state references against the same conversation and membership; never accept a cursor beyond the caller's visible committed boundary. Initialize a new member's read watermark just before their first visible sequence. Apply the same visibility rule to history, catch-up, unread calculation, conversation previews, and event delivery. A global latest-message summary must not expose a pre-join message to a new member; return an empty preview when no message is visible.
 
-Proposed history policy: `joined_seq` is the first visible sequence, assigned as the next conversation sequence while holding the conversation lock. New members cannot read earlier history. Former members lose access. Owners transfer ownership before leaving; rejoining is deferred.
+Approved history policy: `joined_seq` is the first visible sequence, assigned as the next conversation sequence while holding the conversation lock. New members cannot read earlier history. Former members lose access. Owners transfer ownership before leaving; rejoining is deferred.
 
-Define role/type checks, nonempty text validation, username normalization, foreign-key lifecycle behavior, and indexes before migrations. Account deletion and retention remain a decision to resolve. Do not cascade away message history without an explicit policy.
+Define role/type checks, nonempty text validation, username normalization, foreign-key lifecycle behavior, and indexes before migrations. Account deletion removes access and profile data and preserves messages labeled “Deleted user”. The [T02 schema contract](contracts/T02.md) defines the keys, ownership checks and deletion transaction.
 
 Defer attachment tables, per-message read receipts, unread counters, partitioning, and per-user denormalized conversation summaries until a feature or measured workload justifies them. The conversation-list query still needs measurement: a membership index alone does not guarantee efficient ordering by last activity across a user's conversations.
 
@@ -206,4 +206,4 @@ Attachments, editing, and deletion add approximately **24–48 hours**, dependin
 
 ## Remaining decisions
 
-T01 settles MVP scope, group and message limits, and the staging performance target. Remaining decisions include membership history, account retention, account email and the remote host and budget. See the [decision log](DECISIONS.md) for the affected tasks.
+T01 settles MVP scope, group and message limits, and the staging performance target. T02 settles membership history and account retention. Remaining decisions include account email and the remote host and budget. See the [decision log](DECISIONS.md) for the affected tasks.
