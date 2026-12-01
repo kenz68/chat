@@ -14,10 +14,11 @@ Use the following report fields for every handoff/verdict: role; task/status; co
 
 ## Phase 1 — Product and contracts (12–20 hours; G0)
 
-- [ ] **T01 — Product contract and acceptance baseline** — Owner: planner; acceptance: verifier contract review. The owner authorized T01 and settled D01/D06/D10. Status: ready_for_verification. [Contract r1](contracts/T01.md).
+- [x] **T01 — Product contract and acceptance baseline** — Owner: planner; acceptance: verifier contract review. The owner authorized T01 and settled D01/D06/D10. Status: verified. [Contract r1](contracts/T01.md).
   - T01-A: Record approved MVP, explicit exclusions, limits, Unicode length semantics, and account path.
   - T01-B: Define observable stories, acceptance IDs, dependency order, reporting, and performance test environment/duration/error budget.
   - T01-C: Resolve material product tradeoffs with user; leave genuinely unresolved decisions blocked rather than inventing approval.
+  - Verifier verdict — 2026-12-01: **verified (documentation only)** against candidate `c1c97b759436a3c8706094c1e8421064c8391098`, contract r1. T01-A passed: owner approvals recorded in D01/D06/D10, account path, exclusions, 50-member race and 4,000-grapheme boundary examples are explicit. T01-B passed: S01–S07 trace to task/gate IDs, dependencies and role reports; staging conditions and scoring define 6,000 attempts, at least 5,700 timely acknowledgements and at most six failures, with durable reconciliation. T01-C passed: D11 authorizes T01 only; D02/D09 and later tooling/host decisions remain unresolved prerequisites. Independently inspected the committed contract, ledger and checklist; all 48 local documentation links/fragments resolve and threshold/estimate arithmetic is consistent. No material defects. No application checks ran, no other task was verified, and G0 still requires T02. Next: hand off the remaining decisions for separately authorized work.
 - [ ] **T02 — Schema and concurrency contract** — Owner: planner with implementer feasibility review; acceptance: verifier. Dependencies: T01, D02/D05/D09. Status: planned.
   - T02-A: Review table/key/index plan, auth schema compatibility, direct-pair uniqueness, exactly-two direct participants, and foreign-key lifecycle rules.
   - T02-B: Specify shared conversation lock for sends/membership changes; committed sequence ordering; unique idempotency key and changed-payload conflict.
